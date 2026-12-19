@@ -42,7 +42,7 @@ main { min-height: calc(100vh - 5rem); display: grid; grid-template-columns: min
 #cancel-job, #dialog-cancel-job { width: 100%; margin-top: .5rem; }
 .compare-control { margin-top: 1.5rem; padding-top: 1rem; border-top: 2px solid var(--ink); }
 .compare-control button { width: 100%; }
-.viewer { min-width: 0; }
+.viewer { min-width: 0; container-type: inline-size; }
 .empty-state { max-width: 47rem; margin: 18vh auto; padding: 2rem; border-top: .45rem solid var(--cyan); border-bottom: 1px solid var(--rule); }
 .empty-state h2 { margin: .4rem 0 1rem; font: 700 clamp(2.5rem, 4vw, 4.6rem)/1 Georgia, serif; letter-spacing: -.035em; }
 .empty-state p:last-child { color: #5e6871; line-height: 1.6; }
@@ -84,6 +84,12 @@ dialog > form { float: right; }
 .comparison-output { border-top: 1px solid var(--rule); margin-top: 1rem; padding-top: 1rem; }
 .content-preview { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 45vh; overflow: auto; padding: 1rem; background: #ebe9e1; font: .74rem/1.5 ui-monospace, monospace; }
 .export-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+/* The two viewer columns need 49rem side by side, which the viewer lacks beside the rail on narrower screens. */
+@container (max-width: 49rem) {
+  .budget-header { flex-wrap: wrap; }
+  .viewer-columns { display: block; }
+  .viewer-columns > aside { border-left: 0; border-top: 1px solid var(--rule); }
+}
 @media (max-width: 920px) {
   main { display: block; }
   .import-rail { border-right: 0; border-bottom: 1px solid var(--rule); }
