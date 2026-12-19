@@ -439,6 +439,11 @@ elements.file.addEventListener('change', async () => {
 });
 elements.cancel.addEventListener('click', () => activeController?.abort());
 elements.dialogCancel.addEventListener('click', () => activeController?.abort());
+// A finished or cancelled job's message belongs to the dialog it ran in. A job that is still
+// running keeps its status, so a dialog opened before it ends can still show it and offer Cancel.
+elements.dialog.addEventListener('close', () => {
+  if (!elements.dialogStatus.classList.contains('loading')) elements.dialogStatus.hidden = true;
+});
 elements.compare.addEventListener('click', openComparison);
 document.querySelector('#export-button').addEventListener('click', openExport);
 document.querySelector('#privacy-button').addEventListener('click', () => {
